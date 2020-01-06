@@ -1,10 +1,15 @@
 package far2020;
 
-import java.awt.*;
-import java.awt.event.*;
-import javax.swing.*;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Graphics;
+import java.awt.Image;
 import java.util.LinkedHashMap;
 import java.util.Map;
+
+import javax.swing.JLabel;
+import javax.swing.JPanel;
 
 /**
  * A graphical view of the simulation grid.
@@ -16,7 +21,7 @@ import java.util.Map;
  * @author David J. Barnes and Michael Kölling
  * @version 2016.02.29
  */
-public class SimulatorView extends JFrame
+public class SimulatorView extends JPanel
 {
     // Colors used for empty locations.
     private static final Color EMPTY_COLOR = Color.white;
@@ -44,20 +49,29 @@ public class SimulatorView extends JFrame
         stats = new FieldStats();
         colors = new LinkedHashMap<>();
 
-        setTitle("Fox and Rabbit Simulation");
+        //setTitle("Fox and Rabbit Simulation");
         stepLabel = new JLabel(STEP_PREFIX, JLabel.CENTER);
         population = new JLabel(POPULATION_PREFIX, JLabel.CENTER);
         
-        setLocation(100, 50);
-        
         fieldView = new FieldView(height, width);
-
-        Container contents = getContentPane();
-        contents.add(stepLabel, BorderLayout.NORTH);
-        contents.add(fieldView, BorderLayout.CENTER);
-        contents.add(population, BorderLayout.SOUTH);
-        pack();
-        setVisible(true);
+        
+        // Set the layout manager for this JPanel
+        this.setLayout(new BorderLayout());
+        
+        // Add the labels and view of the field to this panel
+        this.add(stepLabel, BorderLayout.NORTH);
+        this.add(fieldView, BorderLayout.CENTER);
+        this.add(population, BorderLayout.SOUTH);
+//        setLocation(100, 50);
+//        
+//        fieldView = new FieldView(height, width);
+//
+//        Container contents = getContentPane();
+//        contents.add(stepLabel, BorderLayout.NORTH);
+//        contents.add(fieldView, BorderLayout.CENTER);
+//        contents.add(population, BorderLayout.SOUTH);
+//        pack();
+//        setVisible(true);
     }
     
     /**
