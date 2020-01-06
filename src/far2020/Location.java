@@ -1,8 +1,10 @@
+package far2020;
+
 /**
  * Represent a location in a rectangular grid.
  * 
- * @author David J. Barnes and Michael Kolling
- * @version 2006.03.30
+ * @author David J. Barnes and Michael Kölling
+ * @version 2016.02.29
  */
 public class Location
 {

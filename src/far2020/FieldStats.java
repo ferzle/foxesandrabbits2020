@@ -1,3 +1,5 @@
+package far2020;
+
 import java.awt.Color;
 import java.util.HashMap;
 
@@ -6,8 +8,8 @@ import java.util.HashMap;
  * of a field. It is flexible: it will create and maintain a counter 
  * for any class of object that is found within the field.
  * 
- * @author David J. Barnes and Michael Kolling
- * @version 2006.03.30
+ * @author David J. Barnes and Michael Kölling
+ * @version 2016.02.29
  */
 public class FieldStats
 {
@@ -23,13 +25,13 @@ public class FieldStats
     {
         // Set up a collection for counters for each type of animal that
         // we might find
-        counters = new HashMap<Class, Counter>();
+        counters = new HashMap<>();
         countsValid = true;
     }
 
     /**
      * Get details of what is in the field.
-     * @return A string describing what animals are in the field.
+     * @return A string describing what is in the field.
      */
     public String getPopulationDetails(Field field)
     {
@@ -117,7 +119,7 @@ public class FieldStats
         reset();
         for(int row = 0; row < field.getDepth(); row++) {
             for(int col = 0; col < field.getWidth(); col++) {
-                Animal animal = field.getAnimalAt(row, col);
+                Object animal = field.getObjectAt(row, col);
                 if(animal != null) {
                     incrementCount(animal.getClass());
                 }

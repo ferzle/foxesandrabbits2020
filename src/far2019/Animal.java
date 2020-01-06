@@ -1,3 +1,4 @@
+package far2019;
 
 /**
  * Animal is an abstract superclass for animals.

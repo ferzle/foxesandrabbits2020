@@ -1,7 +1,10 @@
+package far2020;
+
 import java.awt.*;
 import java.awt.event.*;
 import javax.swing.*;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 /**
  * A graphical view of the simulation grid.
@@ -10,16 +13,10 @@ import java.util.HashMap;
  * Colors for each type of species can be defined using the
  * setColor method.
  * 
- * @author David J. Barnes and Michael Kolling
- * @version 2006.03.30
- * @modified Chuck Cusack, 2007.09.14
- * 
+ * @author David J. Barnes and Michael Kölling
+ * @version 2016.02.29
  */
-// This class was a JFrame, but since we want to add buttons to
-// be able to control it, it is now a JPanel instead.  This means
-// A JFrame had to be placed in Simulator instead.
-// 
-public class SimulatorView extends JPanel
+public class SimulatorView extends JFrame
 {
     // Colors used for empty locations.
     private static final Color EMPTY_COLOR = Color.white;
@@ -33,7 +30,7 @@ public class SimulatorView extends JPanel
     private FieldView fieldView;
     
     // A map for storing colors for participants in the simulation
-    private HashMap<Class, Color> colors;
+    private Map<Class, Color> colors;
     // A statistics object computing and storing simulation information
     private FieldStats stats;
 
@@ -45,20 +42,22 @@ public class SimulatorView extends JPanel
     public SimulatorView(int height, int width)
     {
         stats = new FieldStats();
-        colors = new HashMap<Class, Color>();
-        
+        colors = new LinkedHashMap<>();
+
+        setTitle("Fox and Rabbit Simulation");
         stepLabel = new JLabel(STEP_PREFIX, JLabel.CENTER);
         population = new JLabel(POPULATION_PREFIX, JLabel.CENTER);
-   
+        
+        setLocation(100, 50);
+        
         fieldView = new FieldView(height, width);
-        
-        // Set the layout manager for this JPanel
-        this.setLayout(new BorderLayout());
-        
-        // Add the labels and view of the field to this panel
-        this.add(stepLabel, BorderLayout.NORTH);
-        this.add(fieldView, BorderLayout.CENTER);
-        this.add(population, BorderLayout.SOUTH);
+
+        Container contents = getContentPane();
+        contents.add(stepLabel, BorderLayout.NORTH);
+        contents.add(fieldView, BorderLayout.CENTER);
+        contents.add(population, BorderLayout.SOUTH);
+        pack();
+        setVisible(true);
     }
     
     /**
@@ -93,8 +92,9 @@ public class SimulatorView extends JPanel
      */
     public void showStatus(int step, Field field)
     {
-        if(!isVisible())
+        if(!isVisible()) {
             setVisible(true);
+        }
             
         stepLabel.setText(STEP_PREFIX + step);
         stats.reset();
@@ -103,7 +103,7 @@ public class SimulatorView extends JPanel
 
         for(int row = 0; row < field.getDepth(); row++) {
             for(int col = 0; col < field.getWidth(); col++) {
-                Animal animal = field.getAnimalAt(row, col);
+                Object animal = field.getObjectAt(row, col);
                 if(animal != null) {
                     stats.incrementCount(animal.getClass());
                     fieldView.drawMark(col, row, getColor(animal.getClass()));
@@ -153,7 +153,7 @@ public class SimulatorView extends JPanel
         {
             gridHeight = height;
             gridWidth = width;
-            size = new Dimension(0, 0); 
+            size = new Dimension(0, 0);
         }
 
         /**
