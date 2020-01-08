@@ -1,10 +1,14 @@
 package far2020;
 
 import java.util.Random;
+
 import java.util.List;
 import java.util.ArrayList;
 import java.util.Iterator;
-import java.awt.Color;
+// Added the following lines
+import java.awt.*;
+import java.awt.event.*;
+import javax.swing.*;
 
 /**
  * A simple predator-prey simulator, based on a rectangular field containing
@@ -33,6 +37,14 @@ public class Simulator {
 	private int step;
 	// A graphical view of the simulation.
 	private SimulatorView view;
+	
+	// Added this variable for use by the thread.
+	private int numberSteps;
+	
+	// Added the following GUI stuff
+	// The main window to display the simulation (add your buttons, etc.).
+	JButton runOneButton;
+	private JFrame mainFrame;
 
 	/**
 	 * Construct a simulation field with default size.
@@ -40,6 +52,11 @@ public class Simulator {
 	public Simulator() {
 		this(DEFAULT_DEPTH, DEFAULT_WIDTH);
 	}
+	
+	public static void main(String[] args) {
+        // Create the simulator
+        Simulator s = new Simulator();
+    }
 
 	/**
 	 * Create a simulation field with the given size.
@@ -66,8 +83,41 @@ public class Simulator {
 		view.setColor(Rabbit.class, Color.ORANGE);
 		view.setColor(Fox.class, Color.BLUE);
 
-		// Setup a valid starting point.
-		reset();
+		// The rest of this method has changed.  This sets up the
+        // JFrame to display everything.
+		
+		mainFrame = new JFrame();
+		mainFrame.setTitle("Fox and Rabbit Simulation");
+		
+		// Add window listener so it closes properly.
+    	// when the "X" in the upper right corner is clicked.
+    	mainFrame.addWindowListener( new WindowAdapter() {
+                    public void windowClosing(WindowEvent e) {
+                        System.exit(0);
+                    }});  
+        
+        // Add a button to run 1 steps.
+        runOneButton = new JButton("Run 1 step");
+        runOneButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                simulateOneStep();
+            }
+        });
+        // Adding things to a JFrame first requires that you get the
+        // content pane.  Notice you don't do with with a JPanel.
+        Container contents = mainFrame.getContentPane();
+        contents.add(view, BorderLayout.CENTER);
+        contents.add(runOneButton,BorderLayout.NORTH);
+        
+        // You always need to call pack on a JFrame.
+        mainFrame.pack();
+		
+        // For very subtle reasons, this MUST go after the pack statement above.
+        // Just trust me on this one.  Or figure out why for yourself.
+        reset();
+        
+        // You always need to call setVisible(true) on a JFrame.
+        mainFrame.setVisible(true);
 	}
 
 	/**
