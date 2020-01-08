@@ -136,10 +136,25 @@ public class Simulator {
 	 *            The number of steps to run for.
 	 */
 	public void simulate(int numSteps) {
-		for (int step = 1; step <= numSteps && view.isViable(field); step++) {
-			simulateOneStep();
-			// delay(60); // uncomment this to run more slowly
-		}
+		// For technical reason, I had to add numberSteps as a class variable.
+        numberSteps=numSteps;
+        // Create a thread
+        Thread runThread = new Thread() {
+          // When the thread runs, it will simulate numberSteps steps.
+          public void run() {
+               // Disable the button until the simulation is done.
+                runOneButton.setEnabled(false);
+                for(int step = 1; step <= numberSteps && view.isViable(field); step++) {
+                    simulateOneStep();
+                }
+                // Now re-enable the button
+                runOneButton.setEnabled(true);
+          }
+        };
+        // Start the thread
+        runThread.start();
+        // Now this method exits, allowing the GUI to update.  The simulation is being
+        // run on a different thread, so the GUI updates as the simulation continues.
 	}
 
 	/**
