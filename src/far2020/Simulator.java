@@ -100,13 +100,24 @@ public class Simulator {
         runOneButton = new JButton("Run 1 step");
         runOneButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                simulateOneStep();
+                simulate(1);
             }
         });
         // Adding things to a JFrame first requires that you get the
         // content pane.  Notice you don't do with with a JPanel.
         Container contents = mainFrame.getContentPane();
         contents.add(view, BorderLayout.CENTER);
+        
+        // Note: This button was purposely put on the container in
+        // an ugly way so that it takes up the entire north panel.
+        // It should NOT have been done that way, but if I did it
+        // correctly the first time you wouldn't have the opportunity
+        // to learn by fixing it.
+        //
+        // When you add the other buttons improve upon the look
+        // of the application. Hint: You might want to use a
+        // HorizontalBox or a JPanel with a FlowLayout. Put that on
+        // NORTH and put the buttons, etc. on that.
         contents.add(runOneButton,BorderLayout.NORTH);
         
         // You always need to call pack on a JFrame.
